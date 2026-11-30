@@ -10,20 +10,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
 
   <style>
-  /* ================================================================
-     DESIGN PLAN
-     Layout : Left-aligned editorial, navy hero, alternating sections
-     Color  : --navy #0D2545 / --blue #1B4EC8 / --red #CC1620 / tints
-     Type   : Syne 800 display (authority) + DM Sans body (clarity)
-     Risk   : Mexican institutional gravity — no startup SaaS chrome
-     ================================================================ */
-
   :root {
     --navy:      #0D2545;
     --blue:      #1B4EC8;
     --red:       #CC1620;
     --blue-soft: #7B96D8;
-
     --bg:        #FFFFFF;
     --fg:        #0A1A35;
     --surface:   #F2F5FC;
@@ -31,7 +22,6 @@
     --border:    #D0DBF0;
     color-scheme: light;
   }
-
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --bg:      #0B1929;
@@ -50,10 +40,8 @@
     --border:  #1E3356;
     color-scheme: dark;
   }
-
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-
   body {
     font-family: 'DM Sans', system-ui, sans-serif;
     background: var(--bg);
@@ -62,8 +50,6 @@
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
-
-  /* === UTILITIES === */
   .inner {
     max-width: 1200px;
     margin: 0 auto;
@@ -88,7 +74,6 @@
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
   }
-
   .logo {
     font-family: 'Syne', sans-serif;
     font-weight: 800;
@@ -99,7 +84,6 @@
     line-height: 1;
   }
   .logo-x { color: var(--red); }
-
   .nav-links {
     display: flex;
     gap: 2.25rem;
@@ -113,8 +97,42 @@
     letter-spacing: 0.01em;
     transition: color 0.18s;
   }
-  .nav-links a:hover,
-  .nav-links a:focus-visible { color: #FFFFFF; outline: none; }
+  .nav-links a:hover, .nav-links a:focus-visible { color: #FFFFFF; outline: none; }
+
+  /* Cart button */
+  .cart-btn {
+    position: relative;
+    background: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.75);
+    cursor: pointer;
+    padding: 0.5rem 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: background 0.18s, color 0.18s;
+    flex-shrink: 0;
+  }
+  .cart-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
+  .cart-badge {
+    background: var(--red);
+    color: #fff;
+    font-size: 0.625rem;
+    font-weight: 700;
+    min-width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.2rem;
+    display: none;
+  }
+  .cart-badge.visible { display: inline-flex; }
 
   /* === HERO === */
   .hero {
@@ -130,8 +148,6 @@
     position: relative;
     overflow: hidden;
   }
-
-  /* dot grid */
   .hero::before {
     content: '';
     position: absolute;
@@ -140,8 +156,6 @@
     background-size: 28px 28px;
     pointer-events: none;
   }
-
-  /* light bloom */
   .hero::after {
     content: '';
     position: absolute;
@@ -151,13 +165,11 @@
       radial-gradient(ellipse 40% 45% at 82% 75%, rgba(204,22,32,0.12) 0%, transparent 60%);
     pointer-events: none;
   }
-
   .hero-content {
     position: relative;
     z-index: 1;
     max-width: 68rem;
   }
-
   .hero-headline {
     font-family: 'Syne', sans-serif;
     font-weight: 800;
@@ -169,7 +181,6 @@
   }
   .hero-headline .hl { display: block; }
   .hero-headline .hl + .hl { margin-top: 0.35em; }
-
   .hero-body {
     font-size: clamp(1rem, 1.4vw, 1.125rem);
     line-height: 1.7;
@@ -178,7 +189,6 @@
     margin-bottom: 2.5rem;
     font-weight: 300;
   }
-
   .hero-cta {
     display: inline-block;
     background: var(--red);
@@ -191,8 +201,6 @@
     transition: background 0.18s, transform 0.14s;
   }
   .hero-cta:hover { background: #A80E17; transform: translateY(-1px); }
-  .hero-cta:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
-
   .hero-bar {
     position: absolute;
     bottom: 2.5rem;
@@ -205,295 +213,70 @@
     border-top: 1px solid rgba(255,255,255,0.1);
     padding-top: 1.25rem;
   }
-
   .hero-bar-label {
     font-size: 0.6875rem;
     color: rgba(255,255,255,0.22);
     letter-spacing: 0.05em;
   }
-
   .scroll-stem {
     width: 1px;
     height: 2.25rem;
     background: linear-gradient(to bottom, rgba(255,255,255,0.35), transparent);
   }
 
-  /* === INTRO: MISIÓN + VISIÓN === */
-  .intro {
-    background: var(--bg);
-    padding-block: 6.5rem;
-  }
-
-  .intro-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 5rem;
-  }
-
+  /* === INTRO === */
+  .intro { background: var(--bg); padding-block: 6.5rem; }
+  .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
   .intro-cell { display: flex; flex-direction: column; gap: 1rem; }
-
-  .intro-cell:last-child {
-    padding-left: 2.5rem;
-    border-left: 1px solid var(--border);
-  }
-
-  .cell-type {
-    font-family: 'Syne', sans-serif;
-    font-size: 0.6875rem;
-    font-weight: 700;
-    color: var(--blue);
-    letter-spacing: 0.06em;
-  }
-
-  .cell-heading {
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    font-size: clamp(1.375rem, 2.25vw, 1.875rem);
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-    color: var(--fg);
-    text-wrap: balance;
-  }
-
-  .cell-body {
-    font-size: 0.9375rem;
-    line-height: 1.75;
-    color: var(--muted);
-    max-width: 52ch;
-  }
+  .intro-cell:last-child { padding-left: 2.5rem; border-left: 1px solid var(--border); }
+  .cell-type { font-family: 'Syne', sans-serif; font-size: 0.6875rem; font-weight: 700; color: var(--blue); letter-spacing: 0.06em; }
+  .cell-heading { font-family: 'Syne', sans-serif; font-weight: 700; font-size: clamp(1.375rem, 2.25vw, 1.875rem); letter-spacing: -0.02em; line-height: 1.2; color: var(--fg); text-wrap: balance; }
+  .cell-body { font-size: 0.9375rem; line-height: 1.75; color: var(--muted); max-width: 52ch; }
 
   /* === SERVICES === */
-  .services {
-    background: var(--surface);
-    padding-block: 6.5rem;
-  }
-
-  .services-heading {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: clamp(1.875rem, 3.5vw, 3rem);
-    letter-spacing: -0.03em;
-    line-height: 1.06;
-    color: var(--fg);
-    text-wrap: balance;
-    margin-bottom: 3.5rem;
-  }
-
-  .services-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    border-top: 1px solid var(--border);
-  }
-
-  .svc {
-    display: grid;
-    grid-template-columns: 3.25rem 1fr;
-    gap: 1.25rem;
-    padding-block: 2.25rem;
-    border-bottom: 1px solid var(--border);
-    align-items: start;
-  }
+  .services { background: var(--surface); padding-block: 6.5rem; }
+  .services-heading { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.875rem, 3.5vw, 3rem); letter-spacing: -0.03em; line-height: 1.06; color: var(--fg); text-wrap: balance; margin-bottom: 3.5rem; }
+  .services-list { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--border); }
+  .svc { display: grid; grid-template-columns: 3.25rem 1fr; gap: 1.25rem; padding-block: 2.25rem; border-bottom: 1px solid var(--border); align-items: start; }
   .svc:nth-child(odd)  { padding-right: 3rem; }
   .svc:nth-child(even) { padding-left: 3rem; border-left: 1px solid var(--border); }
+  .svc:nth-child(5)    { grid-column: 1 / -1; padding-left: 0; padding-right: 0; border-left: none; }
+  .svc-num { font-family: 'Syne', sans-serif; font-size: 0.6875rem; font-weight: 700; color: var(--blue); padding-top: 0.3rem; letter-spacing: 0.03em; }
+  .svc-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.0625rem; color: var(--fg); letter-spacing: -0.01em; margin-bottom: 0.4rem; }
+  .svc-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
 
-  /* 5th service spans full row */
-  .svc:nth-child(5) {
-    grid-column: 1 / -1;
-    padding-left: 0;
-    padding-right: 0;
-    border-left: none;
-  }
-
-  .svc-num {
-    font-family: 'Syne', sans-serif;
-    font-size: 0.6875rem;
-    font-weight: 700;
-    color: var(--blue);
-    padding-top: 0.3rem;
-    letter-spacing: 0.03em;
-  }
-
-  .svc-name {
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    font-size: 1.0625rem;
-    color: var(--fg);
-    letter-spacing: -0.01em;
-    margin-bottom: 0.4rem;
-  }
-
-  .svc-desc {
-    font-size: 0.9rem;
-    color: var(--muted);
-    line-height: 1.65;
-  }
-
-  /* === PHILOSOPHY (always dark) === */
-  .philosophy {
-    background: var(--navy);
-    padding-block: 6.5rem;
-  }
-
-  .phil-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 5rem;
-  }
-
+  /* === PHILOSOPHY === */
+  .philosophy { background: var(--navy); padding-block: 6.5rem; }
+  .phil-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
   .phil-cell { display: flex; flex-direction: column; gap: 0.875rem; }
-
-  .phil-cell:last-child {
-    padding-left: 2.5rem;
-    border-left: 1px solid rgba(255,255,255,0.1);
-  }
-
-  .phil-label {
-    font-size: 0.6875rem;
-    font-weight: 500;
-    color: var(--blue-soft);
-    letter-spacing: 0.06em;
-  }
-
-  .phil-heading {
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    font-size: clamp(1.25rem, 2vw, 1.625rem);
-    letter-spacing: -0.02em;
-    line-height: 1.25;
-    color: #FFFFFF;
-    text-wrap: balance;
-  }
-
-  .phil-body {
-    font-size: 0.9375rem;
-    line-height: 1.75;
-    color: rgba(255,255,255,0.45);
-    max-width: 50ch;
-  }
+  .phil-cell:last-child { padding-left: 2.5rem; border-left: 1px solid rgba(255,255,255,0.1); }
+  .phil-label { font-size: 0.6875rem; font-weight: 500; color: var(--blue-soft); letter-spacing: 0.06em; }
+  .phil-heading { font-family: 'Syne', sans-serif; font-weight: 700; font-size: clamp(1.25rem, 2vw, 1.625rem); letter-spacing: -0.02em; line-height: 1.25; color: #FFFFFF; text-wrap: balance; }
+  .phil-body { font-size: 0.9375rem; line-height: 1.75; color: rgba(255,255,255,0.45); max-width: 50ch; }
 
   /* === VALUES === */
-  .values {
-    background: var(--bg);
-    padding-block: 6.5rem;
-  }
-
-  .values-heading {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: clamp(1.875rem, 3.5vw, 3rem);
-    letter-spacing: -0.03em;
-    line-height: 1.06;
-    color: var(--fg);
-    text-wrap: balance;
-    margin-bottom: 3.5rem;
-  }
-
-  .values-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    border-top: 1px solid var(--border);
-  }
-
-  .val {
-    padding-top: 2.25rem;
-    padding-bottom: 2.25rem;
-    border-bottom: 1px solid var(--border);
-    padding-right: 2.25rem;
-  }
-  .val:nth-child(3n+2),
-  .val:nth-child(3n) {
-    padding-left: 2.25rem;
-    border-left: 1px solid var(--border);
-  }
-
-  .val-mark {
-    width: 2rem;
-    height: 2px;
-    background: var(--red);
-    margin-bottom: 1.25rem;
-  }
-
-  .val-name {
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    font-size: 1.0625rem;
-    color: var(--fg);
-    letter-spacing: -0.015em;
-    margin-bottom: 0.5rem;
-  }
-
-  .val-desc {
-    font-size: 0.875rem;
-    color: var(--muted);
-    line-height: 1.65;
-    max-width: 32ch;
-  }
+  .values { background: var(--bg); padding-block: 6.5rem; }
+  .values-heading { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.875rem, 3.5vw, 3rem); letter-spacing: -0.03em; line-height: 1.06; color: var(--fg); text-wrap: balance; margin-bottom: 3.5rem; }
+  .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border); }
+  .val { padding-top: 2.25rem; padding-bottom: 2.25rem; border-bottom: 1px solid var(--border); padding-right: 2.25rem; }
+  .val:nth-child(3n+2), .val:nth-child(3n) { padding-left: 2.25rem; border-left: 1px solid var(--border); }
+  .val-mark { width: 2rem; height: 2px; background: var(--red); margin-bottom: 1.25rem; }
+  .val-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.0625rem; color: var(--fg); letter-spacing: -0.015em; margin-bottom: 0.5rem; }
+  .val-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.65; max-width: 32ch; }
 
   /* === CATALOG === */
-  .catalog {
-    background: var(--surface);
-    padding-block: 6.5rem;
-  }
-
-  .catalog-heading {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: clamp(1.875rem, 3.5vw, 3rem);
-    letter-spacing: -0.03em;
-    line-height: 1.06;
-    color: var(--fg);
-    text-wrap: balance;
-    margin-bottom: 3rem;
-  }
-
-  .cat-tabs {
-    display: flex;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 3rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
+  .catalog { background: var(--surface); padding-block: 6.5rem; }
+  .catalog-heading { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.875rem, 3.5vw, 3rem); letter-spacing: -0.03em; line-height: 1.06; color: var(--fg); text-wrap: balance; margin-bottom: 3rem; }
+  .cat-tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 3rem; overflow-x: auto; scrollbar-width: none; }
   .cat-tabs::-webkit-scrollbar { display: none; }
-
-  .cat-tab {
-    font-family: 'Syne', sans-serif;
-    font-weight: 600;
-    font-size: 0.875rem;
-    color: var(--muted);
-    background: none;
-    border: none;
-    border-bottom: 2px solid transparent;
-    padding: 0.875rem 1.5rem;
-    cursor: pointer;
-    white-space: nowrap;
-    letter-spacing: -0.01em;
-    transition: color 0.18s;
-    margin-bottom: -1px;
-    flex-shrink: 0;
-  }
+  .cat-tab { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.875rem; color: var(--muted); background: none; border: none; border-bottom: 2px solid transparent; padding: 0.875rem 1.5rem; cursor: pointer; white-space: nowrap; letter-spacing: -0.01em; transition: color 0.18s; margin-bottom: -1px; flex-shrink: 0; }
   .cat-tab:hover { color: var(--fg); }
-  .cat-tab.active {
-    color: var(--blue);
-    border-bottom-color: var(--blue);
-  }
+  .cat-tab.active { color: var(--blue); border-bottom-color: var(--blue); }
   .cat-tab:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
-
   .cat-panel { display: none; }
   .cat-panel.active { display: block; }
-
-  .cat-meta {
-    font-size: 0.75rem;
-    color: var(--muted);
-    margin-bottom: 2rem;
-    letter-spacing: 0.02em;
-  }
-
-  .products-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    border-top: 1px solid var(--border);
-  }
-
+  .cat-meta { font-size: 0.75rem; color: var(--muted); margin-bottom: 2rem; letter-spacing: 0.02em; }
+  .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border); }
   .product {
     display: grid;
     grid-template-columns: 2.5rem 1fr;
@@ -501,156 +284,45 @@
     padding: 1.25rem 1.25rem 1.25rem 0;
     border-bottom: 1px solid var(--border);
     align-items: start;
+    cursor: pointer;
+    transition: background 0.15s;
   }
-  .product:nth-child(3n+2),
-  .product:nth-child(3n) {
-    padding-left: 1.25rem;
-    border-left: 1px solid var(--border);
-  }
-
-  .product-n {
-    font-family: 'Syne', sans-serif;
-    font-size: 0.625rem;
-    font-weight: 700;
-    color: var(--blue);
-    padding-top: 0.2rem;
-    letter-spacing: 0.03em;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .product-name {
-    font-family: 'Syne', sans-serif;
-    font-weight: 600;
-    font-size: 0.875rem;
-    color: var(--fg);
-    letter-spacing: -0.01em;
-    line-height: 1.35;
-  }
-
-  .cat-pending {
-    padding: 3.5rem 2rem;
-    border: 1px dashed var(--border);
-    text-align: center;
-    color: var(--muted);
-    font-size: 0.9375rem;
-  }
+  .product:hover { background: var(--border); }
+  .product:nth-child(3n+2), .product:nth-child(3n) { padding-left: 1.25rem; border-left: 1px solid var(--border); }
+  .product-n { font-family: 'Syne', sans-serif; font-size: 0.625rem; font-weight: 700; color: var(--blue); padding-top: 0.2rem; letter-spacing: 0.03em; font-variant-numeric: tabular-nums; }
+  .product-name { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.875rem; color: var(--fg); letter-spacing: -0.01em; line-height: 1.35; }
 
   /* === CTA === */
-  .cta {
-    background: var(--blue);
-    padding-block: 5.5rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .cta::before {
-    content: '';
-    position: absolute;
-    right: -8%;
-    top: -40%;
-    width: 55%;
-    height: 180%;
-    background: rgba(255,255,255,0.04);
-    transform: skewX(-6deg);
-    pointer-events: none;
-  }
-
-  .cta-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 3rem;
-    position: relative;
-    z-index: 1;
-  }
-
-  .cta-heading {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: clamp(1.75rem, 3.25vw, 2.75rem);
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-    color: #FFFFFF;
-    max-width: 18ch;
-    text-wrap: balance;
-  }
-
-  .cta-right {
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 1.25rem;
-  }
-
-  .cta-sub {
-    font-size: 0.9375rem;
-    color: rgba(255,255,255,0.55);
-    line-height: 1.65;
-    max-width: 40ch;
-    text-align: right;
-  }
-
-  .cta-btn {
-    display: inline-block;
-    background: #FFFFFF;
-    color: var(--blue);
-    padding: 0.875rem 2rem;
-    font-size: 0.9375rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background 0.18s, transform 0.14s;
-  }
+  .cta { background: var(--blue); padding-block: 5.5rem; position: relative; overflow: hidden; }
+  .cta::before { content: ''; position: absolute; right: -8%; top: -40%; width: 55%; height: 180%; background: rgba(255,255,255,0.04); transform: skewX(-6deg); pointer-events: none; }
+  .cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 3rem; position: relative; z-index: 1; }
+  .cta-heading { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.75rem, 3.25vw, 2.75rem); letter-spacing: -0.03em; line-height: 1.1; color: #FFFFFF; max-width: 18ch; text-wrap: balance; }
+  .cta-right { flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 1.25rem; }
+  .cta-sub { font-size: 0.9375rem; color: rgba(255,255,255,0.55); line-height: 1.65; max-width: 40ch; text-align: right; }
+  .cta-btn { display: inline-block; background: #FFFFFF; color: var(--blue); padding: 0.875rem 2rem; font-size: 0.9375rem; font-weight: 600; text-decoration: none; cursor: pointer; border: none; font-family: inherit; transition: background 0.18s, transform 0.14s; }
   .cta-btn:hover { background: #E8EFFF; transform: translateY(-1px); }
-  .cta-btn:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
+  .cta-email { font-size: 0.75rem; color: rgba(255,255,255,0.3); letter-spacing: 0.02em; user-select: all; cursor: text; }
 
-  .cta-email {
-    font-size: 0.75rem;
-    color: rgba(255,255,255,0.3);
-    letter-spacing: 0.02em;
-    font-variant-numeric: tabular-nums;
-    user-select: all;
-    cursor: text;
-  }
+  /* === CONTACT SECTION === */
+  .contact { background: var(--bg); padding-block: 6.5rem; }
+  .contact-heading { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.875rem, 3.5vw, 3rem); letter-spacing: -0.03em; line-height: 1.06; color: var(--fg); text-wrap: balance; margin-bottom: 3.5rem; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+  .contact-item { display: flex; flex-direction: column; gap: 0.35rem; }
+  .contact-label { font-family: 'Syne', sans-serif; font-size: 0.6875rem; font-weight: 700; color: var(--blue); letter-spacing: 0.06em; }
+  .contact-value { font-size: 1rem; color: var(--fg); font-weight: 500; }
+  .contact-value a { color: var(--fg); text-decoration: none; }
+  .contact-value a:hover { color: var(--blue); }
+  .contact-map { width: 100%; height: 340px; border: 0; }
 
   /* === FOOTER === */
-  footer {
-    background: var(--navy);
-    border-top: 1px solid rgba(255,255,255,0.06);
-    padding-block: 2.5rem;
-  }
+  footer { background: var(--navy); border-top: 1px solid rgba(255,255,255,0.06); padding-block: 2.5rem; }
+  .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+  .footer-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.25rem; letter-spacing: -0.025em; color: #FFFFFF; line-height: 1; }
+  .footer-sub { font-size: 0.6875rem; color: rgba(255,255,255,0.28); margin-top: 0.35rem; letter-spacing: 0.04em; }
+  .footer-copy { font-size: 0.6875rem; color: rgba(255,255,255,0.2); text-align: right; line-height: 1.65; }
 
-  .footer-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-  }
-
-  .footer-logo {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: 1.25rem;
-    letter-spacing: -0.025em;
-    color: #FFFFFF;
-    line-height: 1;
-  }
-
-  .footer-sub {
-    font-size: 0.6875rem;
-    color: rgba(255,255,255,0.28);
-    margin-top: 0.35rem;
-    letter-spacing: 0.04em;
-  }
-
-  .footer-copy {
-    font-size: 0.6875rem;
-    color: rgba(255,255,255,0.2);
-    text-align: right;
-    line-height: 1.65;
-  }
-
-  /* === ENTRY ANIMATION (hero only) === */
+  /* === ENTRY ANIMATION === */
   @media (prefers-reduced-motion: no-preference) {
     .hero-headline { opacity: 0; transform: translateY(1.25rem); animation: fadeUp 0.65s cubic-bezier(0.22,1,0.36,1) 0.15s forwards; }
     .hero-body     { opacity: 0; transform: translateY(1.25rem); animation: fadeUp 0.65s cubic-bezier(0.22,1,0.36,1) 0.28s forwards; }
@@ -658,62 +330,586 @@
   }
   @keyframes fadeUp { to { opacity: 1; transform: none; } }
 
+  /* =====================================================
+     MODALS & CART
+  ===================================================== */
+
+  /* Overlay backdrop */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 400;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+  .modal-overlay.open { display: flex; }
+
+  /* Generic modal box */
+  .modal-box {
+    background: var(--bg);
+    width: 100%;
+    max-width: 620px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    scrollbar-width: thin;
+  }
+  .modal-close {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 1.375rem;
+    line-height: 1;
+    z-index: 1;
+    padding: 0.25rem;
+    transition: color 0.15s;
+  }
+  .modal-close:hover { color: var(--fg); }
+
+  /* Product modal */
+  .product-modal-banner {
+    background: var(--navy);
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-modal-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  .product-modal-banner-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    color: rgba(255,255,255,0.12);
+    letter-spacing: -0.03em;
+    position: relative;
+    z-index: 1;
+  }
+  .product-modal-banner-icon {
+    position: absolute;
+    bottom: 1.25rem;
+    left: 1.75rem;
+    font-size: 2.5rem;
+    z-index: 1;
+  }
+  .product-modal-body { padding: 2rem; }
+  .product-modal-cat {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: var(--blue);
+    letter-spacing: 0.06em;
+    margin-bottom: 0.5rem;
+  }
+  .product-modal-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.025em;
+    color: var(--fg);
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+  .product-modal-desc {
+    font-size: 0.9375rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.75rem;
+  }
+  .product-modal-price {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.75rem;
+    color: var(--fg);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.25rem;
+  }
+  .product-modal-price-note {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 1.75rem;
+  }
+  .product-modal-actions {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+  }
+  .qty-control {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    gap: 0;
+  }
+  .qty-btn {
+    background: none;
+    border: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    cursor: pointer;
+    color: var(--fg);
+    font-size: 1.125rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+  }
+  .qty-btn:hover { background: var(--surface); }
+  .qty-val {
+    width: 2.5rem;
+    text-align: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    border: none;
+    background: none;
+    color: var(--fg);
+  }
+  .btn-add-cart {
+    flex: 1;
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    padding: 0.875rem 1.5rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    transition: background 0.18s, transform 0.12s;
+    letter-spacing: 0.01em;
+  }
+  .btn-add-cart:hover { background: #1540A0; transform: translateY(-1px); }
+
+  /* Cart sidebar */
+  .cart-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 490;
+    display: none;
+  }
+  .cart-backdrop.open { display: block; }
+  .cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -440px;
+    width: 440px;
+    max-width: 100vw;
+    height: 100%;
+    background: var(--bg);
+    z-index: 500;
+    transition: right 0.3s cubic-bezier(0.22,1,0.36,1);
+    display: flex;
+    flex-direction: column;
+    box-shadow: -6px 0 32px rgba(0,0,0,0.18);
+  }
+  .cart-sidebar.open { right: 0; }
+  .cart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 1.75rem;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .cart-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.125rem;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+  }
+  .cart-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 1.25rem;
+    padding: 0.25rem;
+    transition: color 0.15s;
+  }
+  .cart-close:hover { color: var(--fg); }
+  .cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.25rem 1.75rem;
+    scrollbar-width: thin;
+  }
+  .cart-empty {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    padding: 3rem 0;
+  }
+  .cart-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  .cart-item-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--fg);
+    line-height: 1.3;
+    margin-bottom: 0.25rem;
+  }
+  .cart-item-price {
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .cart-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  .cart-item-qty {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border);
+  }
+  .ciq-btn {
+    background: none;
+    border: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--fg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+  }
+  .ciq-btn:hover { background: var(--surface); }
+  .ciq-num {
+    width: 2rem;
+    text-align: center;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--fg);
+  }
+  .cart-item-remove {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-decoration: underline;
+    padding: 0;
+    transition: color 0.15s;
+  }
+  .cart-item-remove:hover { color: var(--red); }
+  .cart-item-subtotal {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: var(--fg);
+    white-space: nowrap;
+  }
+  .cart-footer {
+    padding: 1.5rem 1.75rem;
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+    background: var(--bg);
+  }
+  .cart-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1.25rem;
+  }
+  .cart-total-label { font-size: 0.875rem; color: var(--muted); }
+  .cart-total-amount {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--fg);
+    letter-spacing: -0.025em;
+  }
+  .btn-checkout {
+    width: 100%;
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    padding: 1rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    letter-spacing: 0.01em;
+    transition: background 0.18s, transform 0.12s;
+  }
+  .btn-checkout:hover { background: #1540A0; transform: translateY(-1px); }
+  .btn-checkout:disabled { background: var(--muted); cursor: not-allowed; transform: none; }
+
+  /* Checkout modal */
+  .checkout-modal-box { max-width: 680px; }
+  .checkout-header {
+    padding: 2rem 2rem 0;
+  }
+  .checkout-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.025em;
+    color: var(--fg);
+    margin-bottom: 0.375rem;
+  }
+  .checkout-subtitle { font-size: 0.875rem; color: var(--muted); margin-bottom: 1.5rem; }
+  .checkout-body { padding: 0 2rem 2rem; }
+  .checkout-section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.875rem;
+    letter-spacing: 0.04em;
+    color: var(--blue);
+    margin-bottom: 1rem;
+    margin-top: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-row.single { grid-template-columns: 1fr; }
+  .form-group { display: flex; flex-direction: column; gap: 0.35rem; }
+  .form-label { font-size: 0.8125rem; font-weight: 500; color: var(--fg); }
+  .form-input, .form-select {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--fg);
+    padding: 0.625rem 0.875rem;
+    font-family: inherit;
+    font-size: 0.9375rem;
+    outline: none;
+    transition: border-color 0.18s;
+  }
+  .form-input:focus, .form-select:focus { border-color: var(--blue); }
+  .form-select { cursor: pointer; }
+  .payment-methods { display: flex; gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap; }
+  .payment-method-btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    text-align: center;
+    transition: all 0.18s;
+  }
+  .payment-method-btn.active {
+    border-color: var(--blue);
+    background: rgba(27,78,200,0.06);
+    color: var(--blue);
+  }
+  .card-fields { display: none; }
+  .card-fields.visible { display: block; }
+  .transfer-info {
+    display: none;
+    background: var(--surface);
+    padding: 1rem;
+    border-left: 3px solid var(--blue);
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .transfer-info.visible { display: block; }
+  .cash-info {
+    display: none;
+    background: var(--surface);
+    padding: 1rem;
+    border-left: 3px solid var(--blue);
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .cash-info.visible { display: block; }
+  .checkout-order-summary {
+    background: var(--surface);
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .checkout-order-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8125rem;
+    color: var(--muted);
+    padding: 0.3rem 0;
+  }
+  .checkout-order-total {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--fg);
+    padding-top: 0.75rem;
+    margin-top: 0.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .btn-confirm {
+    width: 100%;
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    padding: 1rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    letter-spacing: 0.01em;
+    transition: background 0.18s;
+  }
+  .btn-confirm:hover { background: #1540A0; }
+
+  /* Success screen */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 4rem 2rem;
+  }
+  .success-screen.visible { display: block; }
+  .success-icon {
+    width: 4rem;
+    height: 4rem;
+    background: var(--blue);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    color: #fff;
+    font-size: 1.75rem;
+  }
+  .success-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.75rem;
+    letter-spacing: -0.03em;
+    color: var(--fg);
+    margin-bottom: 0.75rem;
+  }
+  .success-body { font-size: 0.9375rem; color: var(--muted); line-height: 1.65; max-width: 42ch; margin: 0 auto 2rem; }
+  .success-ref {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: var(--blue);
+    letter-spacing: 0.04em;
+    margin-bottom: 2rem;
+  }
+  .btn-secondary {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--fg);
+    padding: 0.75rem 1.75rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  .btn-secondary:hover { background: var(--surface); }
+
+  /* Project modal */
+  .project-modal-box { max-width: 580px; }
+  .project-modal-header { padding: 2rem 2rem 0; }
+  .project-modal-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.5rem; letter-spacing: -0.025em; color: var(--fg); margin-bottom: 0.375rem; }
+  .project-modal-subtitle { font-size: 0.875rem; color: var(--muted); margin-bottom: 1.5rem; }
+  .project-modal-body { padding: 0 2rem 2rem; }
+  .btn-submit-project {
+    width: 100%;
+    margin-top: 1.25rem;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 1rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    letter-spacing: 0.01em;
+    transition: background 0.18s;
+  }
+  .btn-submit-project:hover { background: #A80E17; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(4rem);
+    background: var(--navy);
+    color: #fff;
+    padding: 0.875rem 1.75rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.875rem;
+    letter-spacing: 0.01em;
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.25s, transform 0.25s;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
   /* === RESPONSIVE === */
   @media (max-width: 880px) {
-    .intro-grid,
-    .phil-grid  { grid-template-columns: 1fr; gap: 3rem; }
+    .intro-grid, .phil-grid  { grid-template-columns: 1fr; gap: 3rem; }
     .intro-cell:last-child { padding-left: 0; border-left: none; }
     .phil-cell:last-child  { padding-left: 0; border-left: none; }
-
     .services-list { grid-template-columns: 1fr; }
     .svc:nth-child(odd)  { padding-right: 0; }
     .svc:nth-child(even) { padding-left: 0; border-left: none; }
     .svc:nth-child(5)    { grid-column: auto; }
-
     .values-grid { grid-template-columns: 1fr 1fr; }
-    .val:nth-child(3n+2),
-    .val:nth-child(3n)    { padding-left: 0; border-left: none; }
-    .val:nth-child(even)  { padding-left: 2rem; border-left: 1px solid var(--border); }
-
+    .val:nth-child(3n+2), .val:nth-child(3n) { padding-left: 0; border-left: none; }
+    .val:nth-child(even) { padding-left: 2rem; border-left: 1px solid var(--border); }
     .products-grid { grid-template-columns: 1fr 1fr; }
-    .product:nth-child(3n+2),
-    .product:nth-child(3n) { padding-left: 0; border-left: none; }
+    .product:nth-child(3n+2), .product:nth-child(3n) { padding-left: 0; border-left: none; }
     .product:nth-child(even) { padding-left: 1.25rem; border-left: 1px solid var(--border); }
-
     .cta-inner { flex-direction: column; align-items: flex-start; }
     .cta-right { align-items: flex-start; }
     .cta-sub   { text-align: left; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
   }
-
   @media (max-width: 560px) {
-    nav {
-      padding-left:  max(1.25rem, env(safe-area-inset-left,  0px));
-      padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
-    }
+    nav { padding-left: max(1.25rem, env(safe-area-inset-left,0px)); padding-right: max(1.25rem, env(safe-area-inset-right,0px)); }
     .nav-links { display: none; }
-
-    .hero {
-      padding-left:  max(1.5rem, env(safe-area-inset-left,  0px));
-      padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
-    }
-    .hero-bar {
-      left:  max(1.5rem, env(safe-area-inset-left,  0px));
-      right: max(1.5rem, env(safe-area-inset-right, 0px));
-    }
-
-    .inner {
-      padding-left:  max(1.25rem, env(safe-area-inset-left,  0px));
-      padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
-    }
-
+    .hero { padding-left: max(1.5rem, env(safe-area-inset-left,0px)); padding-right: max(1.5rem, env(safe-area-inset-right,0px)); }
+    .hero-bar { left: max(1.5rem, env(safe-area-inset-left,0px)); right: max(1.5rem, env(safe-area-inset-right,0px)); }
+    .inner { padding-left: max(1.25rem, env(safe-area-inset-left,0px)); padding-right: max(1.25rem, env(safe-area-inset-right,0px)); }
     .values-grid { grid-template-columns: 1fr; }
     .val:nth-child(even) { padding-left: 0; border-left: none; }
-
     .products-grid { grid-template-columns: 1fr; }
     .product:nth-child(even) { padding-left: 0; border-left: none; }
-
     .footer-inner { flex-direction: column; align-items: flex-start; }
     .footer-copy  { text-align: left; }
+    .cart-sidebar { width: 100vw; }
+    .product-modal-actions { flex-direction: column; }
+    .btn-add-cart { width: 100%; }
   }
   </style>
 </head>
@@ -729,6 +925,11 @@
     <li><a href="#catalogo">Catálogo</a></li>
     <li><a href="#contacto">Contacto</a></li>
   </ul>
+  <button class="cart-btn" onclick="openCart()" aria-label="Ver carrito de compras">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    Carrito
+    <span class="cart-badge" id="cart-badge">0</span>
+  </button>
 </nav>
 
 <!-- HERO -->
@@ -744,7 +945,7 @@
   </div>
 </section>
 
-<!-- INTRO: MISIÓN + VISIÓN -->
+<!-- INTRO -->
 <section class="intro" id="intro">
   <div class="inner">
     <div class="intro-grid">
@@ -767,41 +968,11 @@
   <div class="inner">
     <h2 class="services-heading">Del análisis<br>al sistema en producción</h2>
     <div class="services-list">
-      <div class="svc">
-        <span class="svc-num">01</span>
-        <div>
-          <p class="svc-name">Análisis de requerimientos</p>
-          <p class="svc-desc">Evaluamos sus procesos, flujos de información y necesidades operativas antes de escribir una sola línea de código.</p>
-        </div>
-      </div>
-      <div class="svc">
-        <span class="svc-num">02</span>
-        <div>
-          <p class="svc-name">Desarrollo a la medida</p>
-          <p class="svc-desc">Diseñamos, programamos y probamos sistemas construidos desde cero para responder a sus objetivos específicos.</p>
-        </div>
-      </div>
-      <div class="svc">
-        <span class="svc-num">03</span>
-        <div>
-          <p class="svc-name">Implementación</p>
-          <p class="svc-desc">Integramos las soluciones dentro de su infraestructura existente y verificamos su correcto funcionamiento desde el primer día.</p>
-        </div>
-      </div>
-      <div class="svc">
-        <span class="svc-num">04</span>
-        <div>
-          <p class="svc-name">Soporte técnico</p>
-          <p class="svc-desc">Atendemos incidencias y realizamos ajustes necesarios durante los seis meses posteriores a cada entrega, sin costo adicional.</p>
-        </div>
-      </div>
-      <div class="svc">
-        <span class="svc-num">05</span>
-        <div>
-          <p class="svc-name">Mantenimiento y actualización</p>
-          <p class="svc-desc">Mantenemos sus sistemas en operación óptima y los actualizamos conforme evolucionan sus necesidades y procesos.</p>
-        </div>
-      </div>
+      <div class="svc"><span class="svc-num">01</span><div><p class="svc-name">Análisis de requerimientos</p><p class="svc-desc">Evaluamos sus procesos, flujos de información y necesidades operativas antes de escribir una sola línea de código.</p></div></div>
+      <div class="svc"><span class="svc-num">02</span><div><p class="svc-name">Desarrollo a la medida</p><p class="svc-desc">Diseñamos, programamos y probamos sistemas construidos desde cero para responder a sus objetivos específicos.</p></div></div>
+      <div class="svc"><span class="svc-num">03</span><div><p class="svc-name">Implementación</p><p class="svc-desc">Integramos las soluciones dentro de su infraestructura existente y verificamos su correcto funcionamiento desde el primer día.</p></div></div>
+      <div class="svc"><span class="svc-num">04</span><div><p class="svc-name">Soporte técnico</p><p class="svc-desc">Atendemos incidencias y realizamos ajustes necesarios durante los seis meses posteriores a cada entrega, sin costo adicional.</p></div></div>
+      <div class="svc"><span class="svc-num">05</span><div><p class="svc-name">Mantenimiento y actualización</p><p class="svc-desc">Mantenemos sus sistemas en operación óptima y los actualizamos conforme evolucionan sus necesidades y procesos.</p></div></div>
     </div>
   </div>
 </section>
@@ -829,36 +1000,12 @@
   <div class="inner">
     <h2 class="values-heading">Principios que guían<br>nuestro trabajo</h2>
     <div class="values-grid">
-      <div class="val">
-        <div class="val-mark" aria-hidden="true"></div>
-        <p class="val-name">Innovación</p>
-        <p class="val-desc">Desarrollamos alternativas tecnológicas que atienden problemáticas y requerimientos específicos de cada cliente.</p>
-      </div>
-      <div class="val">
-        <div class="val-mark" aria-hidden="true"></div>
-        <p class="val-name">Calidad</p>
-        <p class="val-desc">Garantizamos que cada solución cumpla con los requerimientos funcionales y técnicos establecidos desde el inicio.</p>
-      </div>
-      <div class="val">
-        <div class="val-mark" aria-hidden="true"></div>
-        <p class="val-name">Responsabilidad</p>
-        <p class="val-desc">Cumplimos con los alcances, tiempos y compromisos definidos para cada proyecto, sin excepciones.</p>
-      </div>
-      <div class="val">
-        <div class="val-mark" aria-hidden="true"></div>
-        <p class="val-name">Confidencialidad</p>
-        <p class="val-desc">Protegemos la información, datos y documentación de nuestros clientes en todas las etapas del proyecto.</p>
-      </div>
-      <div class="val">
-        <div class="val-mark" aria-hidden="true"></div>
-        <p class="val-name">Trabajo colaborativo</p>
-        <p class="val-desc">Integramos conocimientos de todas las áreas para alcanzar los objetivos de cada proyecto de forma coordinada.</p>
-      </div>
-      <div class="val">
-        <div class="val-mark" aria-hidden="true"></div>
-        <p class="val-name">Adaptabilidad</p>
-        <p class="val-desc">Ajustamos las soluciones tecnológicas a las condiciones, procesos y necesidades de cada organización.</p>
-      </div>
+      <div class="val"><div class="val-mark" aria-hidden="true"></div><p class="val-name">Innovación</p><p class="val-desc">Desarrollamos alternativas tecnológicas que atienden problemáticas y requerimientos específicos de cada cliente.</p></div>
+      <div class="val"><div class="val-mark" aria-hidden="true"></div><p class="val-name">Calidad</p><p class="val-desc">Garantizamos que cada solución cumpla con los requerimientos funcionales y técnicos establecidos desde el inicio.</p></div>
+      <div class="val"><div class="val-mark" aria-hidden="true"></div><p class="val-name">Responsabilidad</p><p class="val-desc">Cumplimos con los alcances, tiempos y compromisos definidos para cada proyecto, sin excepciones.</p></div>
+      <div class="val"><div class="val-mark" aria-hidden="true"></div><p class="val-name">Confidencialidad</p><p class="val-desc">Protegemos la información, datos y documentación de nuestros clientes en todas las etapas del proyecto.</p></div>
+      <div class="val"><div class="val-mark" aria-hidden="true"></div><p class="val-name">Trabajo colaborativo</p><p class="val-desc">Integramos conocimientos de todas las áreas para alcanzar los objetivos de cada proyecto de forma coordinada.</p></div>
+      <div class="val"><div class="val-mark" aria-hidden="true"></div><p class="val-name">Adaptabilidad</p><p class="val-desc">Ajustamos las soluciones tecnológicas a las condiciones, procesos y necesidades de cada organización.</p></div>
     </div>
   </div>
 </section>
@@ -877,129 +1024,26 @@
 
     <div class="cat-panel active" id="cat-0" role="tabpanel" aria-labelledby="tab-0">
       <p class="cat-meta">15 soluciones · Medio ambiente y sustentabilidad</p>
-      <div class="products-grid">
-        <div class="product"><span class="product-n">01</span><span class="product-name">Sistema de monitoreo de agua</span></div>
-        <div class="product"><span class="product-n">02</span><span class="product-name">Monitor de consumo eléctrico</span></div>
-        <div class="product"><span class="product-n">03</span><span class="product-name">Sistema de separación inteligente</span></div>
-        <div class="product"><span class="product-n">04</span><span class="product-name">Monitor de calidad del aire</span></div>
-        <div class="product"><span class="product-n">05</span><span class="product-name">Plataforma de sustentabilidad</span></div>
-        <div class="product"><span class="product-n">06</span><span class="product-name">EcoTrack – Huella de carbono</span></div>
-        <div class="product"><span class="product-n">07</span><span class="product-name">Gestor inteligente de residuos</span></div>
-        <div class="product"><span class="product-n">08</span><span class="product-name">Sistema de iluminación inteligente</span></div>
-        <div class="product"><span class="product-n">09</span><span class="product-name">Monitor de consumo de gas</span></div>
-        <div class="product"><span class="product-n">10</span><span class="product-name">Calculadora de huella ecológica</span></div>
-        <div class="product"><span class="product-n">11</span><span class="product-name">Plataforma de reciclaje empresarial</span></div>
-        <div class="product"><span class="product-n">12</span><span class="product-name">EcoEnergy AI</span></div>
-        <div class="product"><span class="product-n">13</span><span class="product-name">Sistema de riego inteligente</span></div>
-        <div class="product"><span class="product-n">14</span><span class="product-name">Monitor de emisiones</span></div>
-        <div class="product"><span class="product-n">15</span><span class="product-name">Dashboard ambiental empresarial</span></div>
-      </div>
+      <div class="products-grid" id="grid-cat-0"></div>
     </div>
-
     <div class="cat-panel" id="cat-1" role="tabpanel" aria-labelledby="tab-1">
       <p class="cat-meta">15 soluciones · Salud y bienestar</p>
-      <div class="products-grid">
-        <div class="product"><span class="product-n">01</span><span class="product-name">NutriTrack</span></div>
-        <div class="product"><span class="product-n">02</span><span class="product-name">CoachFit</span></div>
-        <div class="product"><span class="product-n">03</span><span class="product-name">MedControl</span></div>
-        <div class="product"><span class="product-n">04</span><span class="product-name">WellMind</span></div>
-        <div class="product"><span class="product-n">05</span><span class="product-name">HealthBusiness</span></div>
-        <div class="product"><span class="product-n">06</span><span class="product-name">MedAgenda</span></div>
-        <div class="product"><span class="product-n">07</span><span class="product-name">Expediente Salud Digital</span></div>
-        <div class="product"><span class="product-n">08</span><span class="product-name">HealthReminder</span></div>
-        <div class="product"><span class="product-n">09</span><span class="product-name">TeleSalud</span></div>
-        <div class="product"><span class="product-n">10</span><span class="product-name">GymManager</span></div>
-        <div class="product"><span class="product-n">11</span><span class="product-name">Wellness Empresas</span></div>
-        <div class="product"><span class="product-n">12</span><span class="product-name">FitProgress AI</span></div>
-        <div class="product"><span class="product-n">13</span><span class="product-name">Control de citas médicas</span></div>
-        <div class="product"><span class="product-n">14</span><span class="product-name">Plataforma de evaluaciones físicas</span></div>
-        <div class="product"><span class="product-n">15</span><span class="product-name">Centro de bienestar integral</span></div>
-      </div>
+      <div class="products-grid" id="grid-cat-1"></div>
     </div>
-
     <div class="cat-panel" id="cat-2" role="tabpanel" aria-labelledby="tab-2">
       <p class="cat-meta">15 soluciones · Hogar y seguridad</p>
-      <div class="products-grid">
-        <div class="product"><span class="product-n">01</span><span class="product-name">Sistema de vigilancia inteligente</span></div>
-        <div class="product"><span class="product-n">02</span><span class="product-name">Monitor de seguridad laboral</span></div>
-        <div class="product"><span class="product-n">03</span><span class="product-name">Alarma inteligente</span></div>
-        <div class="product"><span class="product-n">04</span><span class="product-name">Sistema de alertas de emergencia</span></div>
-        <div class="product"><span class="product-n">05</span><span class="product-name">Centro de seguridad con IA</span></div>
-        <div class="product"><span class="product-n">06</span><span class="product-name">SmartLock</span></div>
-        <div class="product"><span class="product-n">07</span><span class="product-name">Control de acceso inteligente</span></div>
-        <div class="product"><span class="product-n">08</span><span class="product-name">Detector inteligente de humo</span></div>
-        <div class="product"><span class="product-n">09</span><span class="product-name">Monitor de personas mayores</span></div>
-        <div class="product"><span class="product-n">10</span><span class="product-name">Seguridad perimetral inteligente</span></div>
-        <div class="product"><span class="product-n">11</span><span class="product-name">SmartHome Manager</span></div>
-        <div class="product"><span class="product-n">12</span><span class="product-name">Detector de fugas de gas</span></div>
-        <div class="product"><span class="product-n">13</span><span class="product-name">Monitor de incendios</span></div>
-        <div class="product"><span class="product-n">14</span><span class="product-name">Control de visitantes</span></div>
-        <div class="product"><span class="product-n">15</span><span class="product-name">Security Analytics AI</span></div>
-      </div>
+      <div class="products-grid" id="grid-cat-2"></div>
     </div>
-
     <div class="cat-panel" id="cat-3" role="tabpanel" aria-labelledby="tab-3">
       <p class="cat-meta">15 soluciones · Logística y transporte</p>
-      <div class="products-grid">
-        <div class="product"><span class="product-n">01</span><span class="product-name">Sistema de rastreo vehicular</span></div>
-        <div class="product"><span class="product-n">02</span><span class="product-name">Control inteligente de combustible</span></div>
-        <div class="product"><span class="product-n">03</span><span class="product-name">Gestión de flotillas</span></div>
-        <div class="product"><span class="product-n">04</span><span class="product-name">Optimización de rutas con IA</span></div>
-        <div class="product"><span class="product-n">05</span><span class="product-name">Monitoreo de carga</span></div>
-        <div class="product"><span class="product-n">06</span><span class="product-name">LogiTrack</span></div>
-        <div class="product"><span class="product-n">07</span><span class="product-name">Sistema de mantenimiento vehicular</span></div>
-        <div class="product"><span class="product-n">08</span><span class="product-name">Control de entregas</span></div>
-        <div class="product"><span class="product-n">09</span><span class="product-name">Gestor de almacenes</span></div>
-        <div class="product"><span class="product-n">10</span><span class="product-name">Monitor de temperatura logística</span></div>
-        <div class="product"><span class="product-n">11</span><span class="product-name">Planificador de entregas con IA</span></div>
-        <div class="product"><span class="product-n">12</span><span class="product-name">Control de operadores</span></div>
-        <div class="product"><span class="product-n">13</span><span class="product-name">Sistema de gestión de paquetes</span></div>
-        <div class="product"><span class="product-n">14</span><span class="product-name">Logistics Dashboard</span></div>
-        <div class="product"><span class="product-n">15</span><span class="product-name">Predicción de demanda logística</span></div>
-      </div>
+      <div class="products-grid" id="grid-cat-3"></div>
     </div>
-
     <div class="cat-panel" id="cat-4" role="tabpanel" aria-labelledby="tab-4">
       <p class="cat-meta">15 soluciones · Administración y negocios</p>
-      <div class="products-grid">
-        <div class="product"><span class="product-n">01</span><span class="product-name">Punto de venta inteligente</span></div>
-        <div class="product"><span class="product-n">02</span><span class="product-name">Sistema de inventarios</span></div>
-        <div class="product"><span class="product-n">03</span><span class="product-name">Asistente empresarial con IA</span></div>
-        <div class="product"><span class="product-n">04</span><span class="product-name">Automatización administrativa</span></div>
-        <div class="product"><span class="product-n">05</span><span class="product-name">Analizador de ventas con IA</span></div>
-        <div class="product"><span class="product-n">06</span><span class="product-name">BusinessManager</span></div>
-        <div class="product"><span class="product-n">07</span><span class="product-name">CRM inteligente</span></div>
-        <div class="product"><span class="product-n">08</span><span class="product-name">Control de gastos empresariales</span></div>
-        <div class="product"><span class="product-n">09</span><span class="product-name">Sistema de facturación inteligente</span></div>
-        <div class="product"><span class="product-n">10</span><span class="product-name">Dashboard empresarial</span></div>
-        <div class="product"><span class="product-n">11</span><span class="product-name">Gestor de recursos humanos</span></div>
-        <div class="product"><span class="product-n">12</span><span class="product-name">Predicción financiera con IA</span></div>
-        <div class="product"><span class="product-n">13</span><span class="product-name">Sistema de cotizaciones</span></div>
-        <div class="product"><span class="product-n">14</span><span class="product-name">Control de proveedores</span></div>
-        <div class="product"><span class="product-n">15</span><span class="product-name">Business Analytics AI</span></div>
-      </div>
+      <div class="products-grid" id="grid-cat-4"></div>
     </div>
   </div>
 </section>
-<script>
-(function() {
-  document.querySelectorAll('.cat-tab').forEach(function(tab) {
-    tab.addEventListener('click', function() {
-      document.querySelectorAll('.cat-tab').forEach(function(t) {
-        t.classList.remove('active');
-        t.setAttribute('aria-selected', 'false');
-      });
-      document.querySelectorAll('.cat-panel').forEach(function(p) {
-        p.classList.remove('active');
-      });
-      tab.classList.add('active');
-      tab.setAttribute('aria-selected', 'true');
-      var panel = document.getElementById(tab.getAttribute('aria-controls'));
-      if (panel) panel.classList.add('active');
-    });
-  });
-})();
-</script>
 
 <!-- CTA -->
 <section class="cta" id="contacto">
@@ -1008,8 +1052,49 @@
       <h2 class="cta-heading">¿Listo para construir su solución?</h2>
       <div class="cta-right">
         <p class="cta-sub">Cuéntenos sobre sus procesos y requerimientos. Le proponemos una solución construida desde cero para su organización.</p>
-        <a href="#contacto" class="cta-btn">Iniciar un proyecto</a>
+        <button class="cta-btn" onclick="openProjectModal()">Iniciar un proyecto</button>
         <p class="cta-email">contacto@sedimex.mx</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="ubicacion">
+  <div class="inner">
+    <h2 class="contact-heading">Contáctenos</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <span class="contact-label">Dirección</span>
+          <span class="contact-value">Blvd. Morelos 1234, Col. Industrial<br>Reynosa, Tamaulipas, C.P. 88630</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Teléfono</span>
+          <span class="contact-value"><a href="tel:+528995435603">+52 899 543 5603</a></span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Correo electrónico</span>
+          <span class="contact-value"><a href="mailto:contacto@sedimex.mx">contacto@sedimex.mx</a></span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Horario de atención</span>
+          <span class="contact-value">Lunes a viernes, 9:00 — 18:00 h<br>Hora del centro de México</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Redes sociales</span>
+          <span class="contact-value">@SEDIMEX · LinkedIn · GitHub</span>
+        </div>
+      </div>
+      <div>
+        <iframe
+          class="contact-map"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d57568.68!2d-98.2941!3d26.0734!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x866300a30b6ea4c3%3A0xded5b1d6c33a53d4!2sReynosa%2C%20Tamaulipas!5e0!3m2!1ses!2smx!4v1700000000000!5m2!1ses!2smx"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Ubicación SEDIMEX — Reynosa, Tamaulipas">
+        </iframe>
       </div>
     </div>
   </div>
@@ -1028,5 +1113,522 @@
   </div>
 </footer>
 
+<!-- ===================== PRODUCT MODAL ===================== -->
+<div class="modal-overlay" id="product-overlay" onclick="handleOverlayClick(event,'product-overlay')">
+  <div class="modal-box" id="product-modal-box" role="dialog" aria-modal="true" aria-labelledby="pm-name">
+    <button class="modal-close" onclick="closeProductModal()" aria-label="Cerrar">&#x2715;</button>
+    <div class="product-modal-banner">
+      <span class="product-modal-banner-logo">SEDIMEX</span>
+      <span class="product-modal-banner-icon" id="pm-icon"></span>
+    </div>
+    <div class="product-modal-body">
+      <p class="product-modal-cat" id="pm-cat"></p>
+      <h2 class="product-modal-name" id="pm-name"></h2>
+      <p class="product-modal-desc" id="pm-desc"></p>
+      <p class="product-modal-price" id="pm-price"></p>
+      <p class="product-modal-price-note">Precio de licencia anual · IVA incluido</p>
+      <div class="product-modal-actions">
+        <div class="qty-control">
+          <button class="qty-btn" onclick="changeQty(-1)" aria-label="Reducir cantidad">−</button>
+          <span class="qty-val" id="pm-qty">1</span>
+          <button class="qty-btn" onclick="changeQty(1)" aria-label="Aumentar cantidad">+</button>
+        </div>
+        <button class="btn-add-cart" onclick="addCurrentToCart()">Agregar al carrito</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CART SIDEBAR ===================== -->
+<div class="cart-backdrop" id="cart-backdrop" onclick="closeCart()"></div>
+<aside class="cart-sidebar" id="cart-sidebar" role="complementary" aria-label="Carrito de compras">
+  <div class="cart-header">
+    <span class="cart-title">Carrito de compras</span>
+    <button class="cart-close" onclick="closeCart()" aria-label="Cerrar carrito">&#x2715;</button>
+  </div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-amount" id="cart-total">$0.00</span>
+    </div>
+    <button class="btn-checkout" id="btn-checkout" onclick="openCheckout()" disabled>Proceder al pago</button>
+  </div>
+</aside>
+
+<!-- ===================== CHECKOUT MODAL ===================== -->
+<div class="modal-overlay" id="checkout-overlay" onclick="handleOverlayClick(event,'checkout-overlay')">
+  <div class="modal-box checkout-modal-box" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+    <button class="modal-close" onclick="closeCheckout()" aria-label="Cerrar">&#x2715;</button>
+
+    <div id="checkout-form-screen">
+      <div class="checkout-header">
+        <h2 class="checkout-title" id="checkout-title">Finalizar compra</h2>
+        <p class="checkout-subtitle">Complete sus datos para procesar el pedido.</p>
+      </div>
+      <div class="checkout-body">
+        <p class="checkout-section-title">DATOS DE CONTACTO</p>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label" for="co-name">Nombre completo</label><input class="form-input" id="co-name" type="text" placeholder="Ej. Carlos Ramírez"></div>
+          <div class="form-group"><label class="form-label" for="co-email">Correo electrónico</label><input class="form-input" id="co-email" type="email" placeholder="correo@empresa.com"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label" for="co-phone">Teléfono</label><input class="form-input" id="co-phone" type="tel" placeholder="+52 899 000 0000"></div>
+          <div class="form-group"><label class="form-label" for="co-company">Empresa</label><input class="form-input" id="co-company" type="text" placeholder="Nombre de su organización"></div>
+        </div>
+        <div class="form-row single">
+          <div class="form-group"><label class="form-label" for="co-address">Dirección de facturación</label><input class="form-input" id="co-address" type="text" placeholder="Calle, número, colonia, ciudad, estado"></div>
+        </div>
+
+        <p class="checkout-section-title">FORMA DE PAGO</p>
+        <div class="payment-methods">
+          <button class="payment-method-btn active" onclick="selectPayment('card',this)">Tarjeta de crédito/débito</button>
+          <button class="payment-method-btn" onclick="selectPayment('transfer',this)">Transferencia bancaria</button>
+          <button class="payment-method-btn" onclick="selectPayment('cash',this)">Pago en efectivo</button>
+        </div>
+        <div class="card-fields visible" id="card-fields">
+          <div class="form-row single"><div class="form-group"><label class="form-label" for="co-cardnum">Número de tarjeta</label><input class="form-input" id="co-cardnum" type="text" placeholder="0000 0000 0000 0000" maxlength="19"></div></div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label" for="co-exp">Vencimiento</label><input class="form-input" id="co-exp" type="text" placeholder="MM/AA" maxlength="5"></div>
+            <div class="form-group"><label class="form-label" for="co-cvv">CVV</label><input class="form-input" id="co-cvv" type="text" placeholder="000" maxlength="4"></div>
+          </div>
+          <div class="form-row single"><div class="form-group"><label class="form-label" for="co-cardholder">Nombre en la tarjeta</label><input class="form-input" id="co-cardholder" type="text" placeholder="Como aparece en la tarjeta"></div></div>
+        </div>
+        <div class="transfer-info" id="transfer-info">
+          <strong>Datos para transferencia SPEI:</strong><br>
+          Banco: Banorte · CLABE: 072 840 00123456789 0<br>
+          Beneficiario: SEDIMEX SA de CV · Referencia: Su número de pedido (se le enviará por correo)
+        </div>
+        <div class="cash-info" id="cash-info">
+          Un representante de SEDIMEX se comunicará en las próximas 24 horas para coordinar el pago en efectivo y la entrega de la licencia.
+        </div>
+
+        <p class="checkout-section-title">RESUMEN DEL PEDIDO</p>
+        <div class="checkout-order-summary" id="checkout-summary"></div>
+
+        <button class="btn-confirm" onclick="confirmOrder()">Confirmar pedido</button>
+      </div>
+    </div>
+
+    <div class="success-screen" id="checkout-success">
+      <div class="success-icon">&#10003;</div>
+      <h2 class="success-title">¡Pedido confirmado!</h2>
+      <p class="success-body">Su pedido ha sido registrado exitosamente. Le enviaremos la confirmación y los datos de acceso a su correo electrónico.</p>
+      <p class="success-ref" id="success-ref"></p>
+      <button class="btn-secondary" onclick="closeCheckout()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PROJECT MODAL ===================== -->
+<div class="modal-overlay" id="project-overlay" onclick="handleOverlayClick(event,'project-overlay')">
+  <div class="modal-box project-modal-box" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+    <button class="modal-close" onclick="closeProjectModal()" aria-label="Cerrar">&#x2715;</button>
+
+    <div id="project-form-screen">
+      <div class="project-modal-header">
+        <h2 class="project-modal-title" id="project-modal-title">Iniciar un proyecto</h2>
+        <p class="project-modal-subtitle">Cuéntenos sobre su organización y sus necesidades. Le responderemos en menos de 24 horas.</p>
+      </div>
+      <div class="project-modal-body">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label" for="pr-name">Nombre</label><input class="form-input" id="pr-name" type="text" placeholder="Su nombre completo"></div>
+          <div class="form-group"><label class="form-label" for="pr-company">Empresa u organización</label><input class="form-input" id="pr-company" type="text" placeholder="Nombre de su empresa"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label" for="pr-email">Correo electrónico</label><input class="form-input" id="pr-email" type="email" placeholder="correo@empresa.com"></div>
+          <div class="form-group"><label class="form-label" for="pr-phone">Teléfono</label><input class="form-input" id="pr-phone" type="tel" placeholder="+52 899 000 0000"></div>
+        </div>
+        <div class="form-row single">
+          <div class="form-group"><label class="form-label" for="pr-desc">Descripción del proyecto</label><textarea class="form-input" id="pr-desc" rows="4" placeholder="Describa brevemente qué necesita y cuáles son sus procesos actuales..." style="resize:vertical"></textarea></div>
+        </div>
+        <div class="form-row single">
+          <div class="form-group"><label class="form-label" for="pr-budget">Presupuesto estimado</label>
+            <select class="form-select" id="pr-budget">
+              <option value="">Seleccionar rango</option>
+              <option>Menos de $50,000 MXN</option>
+              <option>$50,000 — $150,000 MXN</option>
+              <option>$150,000 — $500,000 MXN</option>
+              <option>Más de $500,000 MXN</option>
+              <option>Por definir</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-submit-project" onclick="submitProject()">Enviar solicitud</button>
+      </div>
+    </div>
+
+    <div class="success-screen" id="project-success">
+      <div class="success-icon">&#10003;</div>
+      <h2 class="success-title">¡Solicitud recibida!</h2>
+      <p class="success-body">Hemos recibido su solicitud. Un consultor de SEDIMEX se comunicará con usted en las próximas 24 horas para agendar una reunión de análisis sin costo.</p>
+      <p class="success-ref">Folio: <strong id="project-ref"></strong></p>
+      <button class="btn-secondary" onclick="closeProjectModal()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast" aria-live="polite"></div>
+
+<script>
+// ===================================================
+// PRODUCT DATA
+// ===================================================
+var CATS = ['Medio ambiente','Salud y bienestar','Hogar y seguridad','Logística y transporte','Administración y negocios'];
+var ICONS = ['🌿','💊','🏠','🚛','💼'];
+
+var PRODUCTS = [
+  // Medio ambiente (cat 0)
+  { id:'ma01', cat:0, name:'Sistema de monitoreo de agua', price:24900, desc:'Plataforma IoT que supervisa en tiempo real el consumo, calidad y distribución del agua en instalaciones industriales o municipales. Genera alertas automáticas ante fugas, contaminación o consumo anormal.' },
+  { id:'ma02', cat:0, name:'Monitor de consumo eléctrico', price:18500, desc:'Sistema de medición y análisis del consumo energético por área, equipo o turno. Identifica patrones de gasto excesivo y propone acciones de ahorro con dashboards en tiempo real.' },
+  { id:'ma03', cat:0, name:'Sistema de separación inteligente', price:32000, desc:'Solución que automatiza la clasificación de residuos sólidos mediante sensores y visión artificial. Integra reportes de eficiencia y cumplimiento normativo ambiental.' },
+  { id:'ma04', cat:0, name:'Monitor de calidad del aire', price:21000, desc:'Mide partículas PM2.5, CO₂, humedad y temperatura en espacios interiores o exteriores. Envía notificaciones cuando los índices superan los límites establecidos por normativa.' },
+  { id:'ma05', cat:0, name:'Plataforma de sustentabilidad', price:45000, desc:'Suite integral para gestionar, medir y reportar indicadores de sustentabilidad empresarial (agua, energía, residuos, emisiones). Compatible con estándares GRI y ESG.' },
+  { id:'ma06', cat:0, name:'EcoTrack – Huella de carbono', price:38000, desc:'Calcula y monitorea las emisiones de carbono de una organización por proceso, área o producto. Genera reportes de compensación y planes de reducción por alcance (Scopes 1, 2 y 3).' },
+  { id:'ma07', cat:0, name:'Gestor inteligente de residuos', price:28500, desc:'Plataforma para registrar, clasificar y dar seguimiento a la generación y disposición de residuos. Automatiza la documentación necesaria para auditorías ambientales.' },
+  { id:'ma08', cat:0, name:'Sistema de iluminación inteligente', price:15900, desc:'Controla y optimiza el encendido, intensidad y horarios de iluminación mediante sensores de presencia y luz natural. Reduce el consumo eléctrico hasta un 40%.' },
+  { id:'ma09', cat:0, name:'Monitor de consumo de gas', price:16500, desc:'Mide y analiza el consumo de gas LP o natural por equipo o instalación, detectando fugas o consumos anómalos. Genera alertas y reportes automáticos.' },
+  { id:'ma10', cat:0, name:'Calculadora de huella ecológica', price:9900, desc:'Herramienta web para calcular la huella ecológica individual o corporativa con base en hábitos de consumo, transporte y energía. Sugiere acciones concretas de mejora.' },
+  { id:'ma11', cat:0, name:'Plataforma de reciclaje empresarial', price:39000, desc:'Sistema para gestionar programas internos de reciclaje, registrar materiales recuperados y conectar con proveedores de valorización. Incluye indicadores de impacto ambiental.' },
+  { id:'ma12', cat:0, name:'EcoEnergy AI', price:65000, desc:'Motor de inteligencia artificial que optimiza el consumo energético de plantas industriales en tiempo real. Aprende patrones de operación y sugiere ajustes para reducir costos y emisiones.' },
+  { id:'ma13', cat:0, name:'Sistema de riego inteligente', price:22000, desc:'Automatiza el riego agrícola o de jardines según lecturas de humedad del suelo, pronóstico del clima y necesidades del cultivo. Reduce el consumo de agua hasta un 35%.' },
+  { id:'ma14', cat:0, name:'Monitor de emisiones', price:29000, desc:'Registra y analiza las emisiones atmosféricas de plantas industriales en tiempo real. Compatible con normativas NOM mexicanas y genera reportes para autoridades ambientales.' },
+  { id:'ma15', cat:0, name:'Dashboard ambiental empresarial', price:52000, desc:'Panel centralizado que consolida todos los indicadores ambientales de la organización (agua, energía, residuos, emisiones) en un solo lugar. Permite establecer metas y medir avances.' },
+
+  // Salud y bienestar (cat 1)
+  { id:'sb01', cat:1, name:'NutriTrack', price:12500, desc:'Aplicación para registrar y analizar la alimentación diaria con base en metas nutricionales personalizadas. Incluye base de datos de alimentos mexicanos y planes de dieta supervisados por profesional.' },
+  { id:'sb02', cat:1, name:'CoachFit', price:14000, desc:'Plataforma de entrenamiento físico personalizado con rutinas adaptadas al nivel, equipo disponible y objetivos del usuario. Monitorea progreso y ajusta la intensidad automáticamente.' },
+  { id:'sb03', cat:1, name:'MedControl', price:35000, desc:'Sistema de gestión de medicamentos para clínicas y pacientes crónicos, con alertas de tomas, control de inventario y registro de adherencia terapéutica.' },
+  { id:'sb04', cat:1, name:'WellMind', price:18000, desc:'Plataforma de bienestar mental con evaluaciones periódicas, recursos de mindfulness, seguimiento del estado emocional y conexión con profesionales de salud mental.' },
+  { id:'sb05', cat:1, name:'HealthBusiness', price:42000, desc:'Suite de gestión integral para clínicas, consultorios y centros de salud. Incluye agenda, expedientes, facturación, inventario de medicamentos y reportes financieros.' },
+  { id:'sb06', cat:1, name:'MedAgenda', price:22000, desc:'Sistema de agendamiento médico en línea con confirmaciones automáticas por SMS y correo, gestión de cancelaciones y lista de espera inteligente.' },
+  { id:'sb07', cat:1, name:'Expediente Salud Digital', price:55000, desc:'Expediente clínico electrónico conforme a la NOM-004-SSA3-2012 con historial completo del paciente, resultados de laboratorio, recetas y notas médicas.' },
+  { id:'sb08', cat:1, name:'HealthReminder', price:8900, desc:'Aplicación de recordatorios de salud para pacientes: medicamentos, citas, controles y hábitos saludables. Envía notificaciones por push, SMS y correo.' },
+  { id:'sb09', cat:1, name:'TeleSalud', price:48000, desc:'Plataforma de telemedicina para consultas médicas a distancia con videollamada segura, prescripción digital y seguimiento post-consulta. Compatible con dispositivos móviles.' },
+  { id:'sb10', cat:1, name:'GymManager', price:19500, desc:'Sistema administrativo para gimnasios y estudios de fitness: membresías, pagos, asistencia, clases grupales y seguimiento del rendimiento de los socios.' },
+  { id:'sb11', cat:1, name:'Wellness Empresas', price:36000, desc:'Programa digital de bienestar corporativo con retos grupales, seguimiento de hábitos saludables y reportes de impacto para recursos humanos.' },
+  { id:'sb12', cat:1, name:'FitProgress AI', price:25000, desc:'Plataforma de análisis de rendimiento físico con IA que adapta rutinas en tiempo real según el progreso, descanso y bienestar reportado por el usuario.' },
+  { id:'sb13', cat:1, name:'Control de citas médicas', price:17000, desc:'Sistema de gestión de agenda para consultorios individuales con confirmación automática, recordatorios, historial de citas y reportes de productividad.' },
+  { id:'sb14', cat:1, name:'Plataforma de evaluaciones físicas', price:23000, desc:'Herramienta para realizar, registrar y dar seguimiento a evaluaciones físicas completas: composición corporal, fuerza, flexibilidad y resistencia cardiovascular.' },
+  { id:'sb15', cat:1, name:'Centro de bienestar integral', price:62000, desc:'Sistema todo-en-uno para centros wellness que integra agenda, nutrición, actividad física, bienestar mental y facturación en una sola plataforma.' },
+
+  // Hogar y seguridad (cat 2)
+  { id:'hs01', cat:2, name:'Sistema de vigilancia inteligente', price:28000, desc:'Plataforma de videovigilancia con análisis de video por IA, detección de intrusos, reconocimiento facial y alertas en tiempo real al dispositivo del usuario.' },
+  { id:'hs02', cat:2, name:'Monitor de seguridad laboral', price:32500, desc:'Sistema para registrar, analizar y prevenir accidentes en el trabajo mediante sensores, reportes de incidentes y seguimiento de protocolos de seguridad.' },
+  { id:'hs03', cat:2, name:'Alarma inteligente', price:14900, desc:'Sistema de alarma conectado a la nube con sensores de movimiento, apertura y rotura de cristales. Notifica al propietario y a contactos de emergencia de forma instantánea.' },
+  { id:'hs04', cat:2, name:'Sistema de alertas de emergencia', price:19000, desc:'Plataforma de comunicación masiva para notificar a empleados o residentes ante emergencias (sismos, incendios, intrusos) a través de múltiples canales.' },
+  { id:'hs05', cat:2, name:'Centro de seguridad con IA', price:72000, desc:'Solución empresarial de seguridad física con inteligencia artificial que correlaciona alertas de múltiples fuentes para detectar amenazas de forma proactiva.' },
+  { id:'hs06', cat:2, name:'SmartLock', price:12500, desc:'Sistema de cerraduras inteligentes administrables de forma remota, con acceso por código, huella digital o aplicación móvil y registro de accesos detallado.' },
+  { id:'hs07', cat:2, name:'Control de acceso inteligente', price:24000, desc:'Plataforma para gestionar el acceso a instalaciones mediante biometría, tarjetas RFID o QR. Registra entradas, salidas y genera reportes de visitantes.' },
+  { id:'hs08', cat:2, name:'Detector inteligente de humo', price:9900, desc:'Red de sensores de humo y temperatura conectados que detectan indicios de incendio y notifican en tiempo real a los ocupantes y servicios de emergencia.' },
+  { id:'hs09', cat:2, name:'Monitor de personas mayores', price:18500, desc:'Sistema de supervisión remota para adultos mayores con detección de caídas, seguimiento de medicamentos y botón de pánico integrado para contactar a familiares.' },
+  { id:'hs10', cat:2, name:'Seguridad perimetral inteligente', price:45000, desc:'Solución de protección perimetral con cámaras termales, sensores de vibración y análisis de video para instalaciones industriales, bodegas y grandes propiedades.' },
+  { id:'hs11', cat:2, name:'SmartHome Manager', price:35000, desc:'Plataforma de automatización del hogar que controla iluminación, clima, seguridad y electrodomésticos desde una sola aplicación móvil.' },
+  { id:'hs12', cat:2, name:'Detector de fugas de gas', price:11500, desc:'Red de sensores de gas LP y natural con alertas inmediatas, corte automático de suministro y notificación a servicios de emergencia.' },
+  { id:'hs13', cat:2, name:'Monitor de incendios', price:16000, desc:'Sistema centralizado de detección de incendios con mapa de zonas de riesgo, activación automática de supresión y coordinación con brigadas de emergencia.' },
+  { id:'hs14', cat:2, name:'Control de visitantes', price:22000, desc:'Plataforma digital para registrar y autorizar visitantes en instalaciones corporativas o residenciales, con identificación fotográfica y notificación al anfitrión.' },
+  { id:'hs15', cat:2, name:'Security Analytics AI', price:68000, desc:'Motor de análisis de seguridad con IA que procesa datos de múltiples sistemas (accesos, cámaras, alarmas) para detectar patrones anómalos y predecir incidentes.' },
+
+  // Logística y transporte (cat 3)
+  { id:'lt01', cat:3, name:'Sistema de rastreo vehicular', price:29000, desc:'Plataforma GPS para seguimiento en tiempo real de flotillas, con historial de recorridos, geofencing, reportes de velocidad y comportamiento del conductor.' },
+  { id:'lt02', cat:3, name:'Control inteligente de combustible', price:24500, desc:'Sistema de monitoreo de consumo de combustible por unidad, con detección de desvíos, alertas de llenado y reportes de rendimiento por ruta.' },
+  { id:'lt03', cat:3, name:'Gestión de flotillas', price:38000, desc:'Suite completa para administrar flotillas de vehículos: mantenimiento preventivo, asignación de unidades, control de operadores y costos operativos.' },
+  { id:'lt04', cat:3, name:'Optimización de rutas con IA', price:55000, desc:'Motor de optimización que calcula las rutas más eficientes para entregas múltiples considerando tráfico, horarios de entrega y capacidad de carga.' },
+  { id:'lt05', cat:3, name:'Monitoreo de carga', price:21000, desc:'Plataforma para supervisar las condiciones de la carga en tránsito (temperatura, humedad, impactos y posición) con alertas en tiempo real.' },
+  { id:'lt06', cat:3, name:'LogiTrack', price:44000, desc:'Sistema integral de trazabilidad logística que conecta proveedores, almacenes, transportistas y clientes en un solo flujo de información en tiempo real.' },
+  { id:'lt07', cat:3, name:'Sistema de mantenimiento vehicular', price:32000, desc:'Plataforma para programar, registrar y controlar el mantenimiento preventivo y correctivo de flotillas con alertas automáticas y control de costos.' },
+  { id:'lt08', cat:3, name:'Control de entregas', price:18500, desc:'Aplicación para gestionar y dar seguimiento a entregas de última milla con firma digital del receptor, fotos de evidencia y actualización en tiempo real.' },
+  { id:'lt09', cat:3, name:'Gestor de almacenes', price:35000, desc:'Sistema WMS para controlar inventarios, entradas, salidas, ubicaciones y pickings en bodegas o centros de distribución con lector de códigos y RFID.' },
+  { id:'lt10', cat:3, name:'Monitor de temperatura logística', price:16000, desc:'Solución de cadena de frío con sensores IoT que registran y alertan sobre variaciones de temperatura durante el almacenamiento y transporte de productos sensibles.' },
+  { id:'lt11', cat:3, name:'Planificador de entregas con IA', price:62000, desc:'Plataforma que optimiza la planificación de rutas y recursos de distribución con base en demanda histórica, ventanas de entrega y capacidad disponible.' },
+  { id:'lt12', cat:3, name:'Control de operadores', price:22000, desc:'Sistema de gestión de conductores y operadores logísticos con control de jornadas, calificación de desempeño, capacitaciones y cumplimiento normativo.' },
+  { id:'lt13', cat:3, name:'Sistema de gestión de paquetes', price:28000, desc:'Plataforma para clasificar, rastrear y gestionar paquetes en centros de distribución desde la recepción hasta la entrega final, con código de barras y QR.' },
+  { id:'lt14', cat:3, name:'Logistics Dashboard', price:45000, desc:'Panel ejecutivo con indicadores clave de operaciones logísticas: tiempos de entrega, costos por ruta, eficiencia de flotilla y cumplimiento de SLA.' },
+  { id:'lt15', cat:3, name:'Predicción de demanda logística', price:72000, desc:'Motor de predicción que anticipa la demanda de distribución por zona, temporada y producto para optimizar la planificación de recursos y reducir costos.' },
+
+  // Administración y negocios (cat 4)
+  { id:'an01', cat:4, name:'Punto de venta inteligente', price:19500, desc:'Sistema POS con gestión de inventario integrada, facturación electrónica CFDI, múltiples métodos de pago y reportes de ventas en tiempo real.' },
+  { id:'an02', cat:4, name:'Sistema de inventarios', price:24000, desc:'Plataforma para controlar existencias, entradas, salidas, mermas y reposición automática con alertas de stock mínimo y máximo.' },
+  { id:'an03', cat:4, name:'Asistente empresarial con IA', price:58000, desc:'Asistente virtual inteligente que responde consultas internas, genera reportes, automatiza tareas repetitivas y conecta sistemas de la empresa.' },
+  { id:'an04', cat:4, name:'Automatización administrativa', price:42000, desc:'Suite de automatización de procesos administrativos (aprobaciones, documentos, notificaciones y flujos de trabajo) sin necesidad de programación.' },
+  { id:'an05', cat:4, name:'Analizador de ventas con IA', price:48000, desc:'Plataforma de análisis predictivo de ventas con segmentación de clientes, detección de oportunidades y recomendaciones de acción basadas en datos.' },
+  { id:'an06', cat:4, name:'BusinessManager', price:65000, desc:'ERP modular para pequeñas y medianas empresas que integra ventas, compras, inventario, contabilidad, nómina y recursos humanos en una sola plataforma.' },
+  { id:'an07', cat:4, name:'CRM inteligente', price:38000, desc:'Sistema de gestión de relaciones con clientes con pipeline de ventas, seguimiento de oportunidades, automatización de comunicaciones y análisis de conversión.' },
+  { id:'an08', cat:4, name:'Control de gastos empresariales', price:22000, desc:'Plataforma para registrar, categorizar y aprobar gastos corporativos con fotografía de comprobantes, políticas de gasto y reportes por centro de costo.' },
+  { id:'an09', cat:4, name:'Sistema de facturación inteligente', price:28500, desc:'Módulo de facturación electrónica CFDI 4.0 con timbrado automático, envío por correo, portal de clientes y conciliación bancaria integrada.' },
+  { id:'an10', cat:4, name:'Dashboard empresarial', price:35000, desc:'Panel de control ejecutivo con indicadores financieros, operativos y comerciales actualizados en tiempo real para la toma de decisiones estratégicas.' },
+  { id:'an11', cat:4, name:'Gestor de recursos humanos', price:44000, desc:'Sistema de RRHH que cubre reclutamiento, contratación, nómina, control de asistencia, vacaciones, evaluaciones de desempeño y capacitación.' },
+  { id:'an12', cat:4, name:'Predicción financiera con IA', price:75000, desc:'Motor de análisis financiero con IA que proyecta flujos de caja, detecta riesgos y sugiere estrategias de optimización presupuestal.' },
+  { id:'an13', cat:4, name:'Sistema de cotizaciones', price:18000, desc:'Plataforma para generar, enviar, dar seguimiento y convertir cotizaciones en órdenes de compra con catálogo de productos y precios actualizados.' },
+  { id:'an14', cat:4, name:'Control de proveedores', price:26000, desc:'Sistema para gestionar el ciclo completo de compras: selección y evaluación de proveedores, órdenes de compra, recepción y pago con trazabilidad completa.' },
+  { id:'an15', cat:4, name:'Business Analytics AI', price:89000, desc:'Plataforma de inteligencia de negocios con IA que analiza datos de toda la organización para identificar tendencias, anomalías y oportunidades de mejora.' }
+];
+
+// ===================================================
+// RENDER CATALOG
+// ===================================================
+(function renderCatalog() {
+  PRODUCTS.forEach(function(p, i) {
+    var grid = document.getElementById('grid-cat-' + p.cat);
+    var n = (PRODUCTS.filter(function(x){ return x.cat === p.cat; }).indexOf(p) + 1);
+    var num = n < 10 ? '0' + n : '' + n;
+    var div = document.createElement('div');
+    div.className = 'product';
+    div.setAttribute('role','button');
+    div.setAttribute('tabindex','0');
+    div.setAttribute('aria-label', 'Ver ' + p.name);
+    div.innerHTML = '<span class="product-n">' + num + '</span><span class="product-name">' + p.name + '</span>';
+    div.onclick = function(){ openProduct(p.id); };
+    div.onkeydown = function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openProduct(p.id); } };
+    grid.appendChild(div);
+  });
+})();
+
+// ===================================================
+// CURRENCY FORMATTER
+// ===================================================
+var fmt = new Intl.NumberFormat('es-MX', { style:'currency', currency:'MXN', maximumFractionDigits:0 });
+
+// ===================================================
+// PRODUCT MODAL
+// ===================================================
+var currentProduct = null;
+var currentQty = 1;
+
+function openProduct(id) {
+  var p = PRODUCTS.find(function(x){ return x.id === id; });
+  if (!p) return;
+  currentProduct = p;
+  currentQty = 1;
+  document.getElementById('pm-cat').textContent = CATS[p.cat];
+  document.getElementById('pm-name').textContent = p.name;
+  document.getElementById('pm-desc').textContent = p.desc;
+  document.getElementById('pm-price').textContent = fmt.format(p.price);
+  document.getElementById('pm-qty').textContent = '1';
+  document.getElementById('pm-icon').textContent = ICONS[p.cat];
+  document.getElementById('product-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeProductModal() {
+  document.getElementById('product-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function changeQty(delta) {
+  currentQty = Math.max(1, currentQty + delta);
+  document.getElementById('pm-qty').textContent = currentQty;
+}
+
+function handleOverlayClick(e, overlayId) {
+  if (e.target.id === overlayId) {
+    if (overlayId === 'product-overlay') closeProductModal();
+    else if (overlayId === 'checkout-overlay') closeCheckout();
+    else if (overlayId === 'project-overlay') closeProjectModal();
+  }
+}
+
+// ===================================================
+// CART
+// ===================================================
+var cart = [];
+
+function addCurrentToCart() {
+  if (!currentProduct) return;
+  addToCart(currentProduct, currentQty);
+  closeProductModal();
+  showToast(currentProduct.name + ' agregado al carrito');
+}
+
+function addToCart(product, qty) {
+  var existing = cart.find(function(i){ return i.id === product.id; });
+  if (existing) {
+    existing.qty += qty;
+  } else {
+    cart.push({ id: product.id, name: product.name, price: product.price, qty: qty });
+  }
+  updateCartUI();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(function(i){ return i.id !== id; });
+  updateCartUI();
+}
+
+function changeCartQty(id, delta) {
+  var item = cart.find(function(i){ return i.id === id; });
+  if (!item) return;
+  item.qty = Math.max(1, item.qty + delta);
+  updateCartUI();
+}
+
+function getCartTotal() {
+  return cart.reduce(function(sum, i){ return sum + i.price * i.qty; }, 0);
+}
+
+function getCartCount() {
+  return cart.reduce(function(sum, i){ return sum + i.qty; }, 0);
+}
+
+function updateCartUI() {
+  var count = getCartCount();
+  var badge = document.getElementById('cart-badge');
+  badge.textContent = count;
+  badge.classList.toggle('visible', count > 0);
+
+  var itemsEl = document.getElementById('cart-items');
+  var checkoutBtn = document.getElementById('btn-checkout');
+
+  if (cart.length === 0) {
+    itemsEl.innerHTML = '<p class="cart-empty">Su carrito está vacío.<br>Explore el catálogo y agregue productos.</p>';
+    checkoutBtn.disabled = true;
+  } else {
+    checkoutBtn.disabled = false;
+    itemsEl.innerHTML = cart.map(function(item) {
+      return '<div class="cart-item">' +
+        '<div>' +
+          '<p class="cart-item-name">' + item.name + '</p>' +
+          '<p class="cart-item-price">' + fmt.format(item.price) + ' / licencia</p>' +
+          '<div class="cart-item-controls">' +
+            '<div class="cart-item-qty">' +
+              '<button class="ciq-btn" onclick="changeCartQty(\'' + item.id + '\',-1)" aria-label="Reducir">−</button>' +
+              '<span class="ciq-num">' + item.qty + '</span>' +
+              '<button class="ciq-btn" onclick="changeCartQty(\'' + item.id + '\',1)" aria-label="Aumentar">+</button>' +
+            '</div>' +
+            '<button class="cart-item-remove" onclick="removeFromCart(\'' + item.id + '\')">Eliminar</button>' +
+          '</div>' +
+        '</div>' +
+        '<span class="cart-item-subtotal">' + fmt.format(item.price * item.qty) + '</span>' +
+      '</div>';
+    }).join('');
+  }
+
+  document.getElementById('cart-total').textContent = fmt.format(getCartTotal());
+}
+
+function openCart() {
+  document.getElementById('cart-sidebar').classList.add('open');
+  document.getElementById('cart-backdrop').classList.add('open');
+}
+
+function closeCart() {
+  document.getElementById('cart-sidebar').classList.remove('open');
+  document.getElementById('cart-backdrop').classList.remove('open');
+}
+
+// ===================================================
+// CHECKOUT
+// ===================================================
+var selectedPayment = 'card';
+
+function openCheckout() {
+  closeCart();
+  renderCheckoutSummary();
+  document.getElementById('checkout-overlay').classList.add('open');
+  document.getElementById('checkout-form-screen').style.display = 'block';
+  document.getElementById('checkout-success').classList.remove('visible');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCheckout() {
+  document.getElementById('checkout-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function renderCheckoutSummary() {
+  var html = cart.map(function(item) {
+    return '<div class="checkout-order-row"><span>' + item.name + ' × ' + item.qty + '</span><span>' + fmt.format(item.price * item.qty) + '</span></div>';
+  }).join('');
+  html += '<div class="checkout-order-total"><span>Total</span><span>' + fmt.format(getCartTotal()) + '</span></div>';
+  document.getElementById('checkout-summary').innerHTML = html;
+}
+
+function selectPayment(type, btn) {
+  selectedPayment = type;
+  document.querySelectorAll('.payment-method-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  document.getElementById('card-fields').classList.toggle('visible', type === 'card');
+  document.getElementById('transfer-info').classList.toggle('visible', type === 'transfer');
+  document.getElementById('cash-info').classList.toggle('visible', type === 'cash');
+}
+
+function confirmOrder() {
+  var name = document.getElementById('co-name').value.trim();
+  var email = document.getElementById('co-email').value.trim();
+  if (!name || !email) {
+    showToast('Complete nombre y correo para continuar');
+    return;
+  }
+  var ref = 'SDX-' + Date.now().toString(36).toUpperCase();
+  document.getElementById('success-ref').textContent = 'Número de pedido: ' + ref;
+  document.getElementById('checkout-form-screen').style.display = 'none';
+  document.getElementById('checkout-success').classList.add('visible');
+  cart = [];
+  updateCartUI();
+}
+
+// ===================================================
+// PROJECT MODAL
+// ===================================================
+function openProjectModal() {
+  document.getElementById('project-overlay').classList.add('open');
+  document.getElementById('project-form-screen').style.display = 'block';
+  document.getElementById('project-success').classList.remove('visible');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeProjectModal() {
+  document.getElementById('project-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function submitProject() {
+  var name = document.getElementById('pr-name').value.trim();
+  var email = document.getElementById('pr-email').value.trim();
+  if (!name || !email) {
+    showToast('Complete nombre y correo para continuar');
+    return;
+  }
+  var ref = 'PRY-' + Date.now().toString(36).toUpperCase();
+  document.getElementById('project-ref').textContent = ref;
+  document.getElementById('project-form-screen').style.display = 'none';
+  document.getElementById('project-success').classList.add('visible');
+}
+
+// ===================================================
+// TOAST
+// ===================================================
+var toastTimer;
+function showToast(msg) {
+  var el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2800);
+}
+
+// ===================================================
+// CATALOG TABS
+// ===================================================
+document.querySelectorAll('.cat-tab').forEach(function(tab) {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.cat-tab').forEach(function(t) {
+      t.classList.remove('active');
+      t.setAttribute('aria-selected', 'false');
+    });
+    document.querySelectorAll('.cat-panel').forEach(function(p) {
+      p.classList.remove('active');
+    });
+    tab.classList.add('active');
+    tab.setAttribute('aria-selected', 'true');
+    var panel = document.getElementById(tab.getAttribute('aria-controls'));
+    if (panel) panel.classList.add('active');
+  });
+});
+
+// Initialize cart UI
+updateCartUI();
+</script>
 </body>
 </html>
